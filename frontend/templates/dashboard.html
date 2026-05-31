@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}ScanStrike — Dashboard{% endblock %}
+{% block content %}
+<div class="dashboard">
+  <div class="dash-header">
+    <h2 class="dash-title">SCAN <span class="accent">DASHBOARD</span></h2>
+    <div class="dash-meta">
+      <span id="lastUpdated">Last updated: —</span>
+      <button class="refresh-btn" onclick="refreshDashboard()">↻ REFRESH</button>
+    </div>
+  </div>
+  <div class="dash-grid">
+    <!-- Severity Chart -->
+    <div class="dash-card chart-card">
+      <div class="card-header">SEVERITY BREAKDOWN</div>
+      <canvas id="severityChart" width="400" height="220"></canvas>
+    </div>
+    <!-- Open Ports -->
+    <div class="dash-card ports-card">
+      <div class="card-header">OPEN PORTS</div>
+      <div id="portsList" class="ports-list">
+        <p class="placeholder-text">Run a scan to see results</p>
+      </div>
+    </div>
+    <!-- Vulnerabilities Table -->
+    <div class="dash-card vuln-card full-width">
+      <div class="card-header">VULNERABILITIES DETECTED</div>
+      <table class="vuln-table">
+        <thead>
+          <tr>
+            <th>CVE ID</th>
+            <th>SEVERITY</th>
+            <th>PORT</th>
+            <th>SERVICE</th>
+            <th>DESCRIPTION</th>
+          </tr>
+        </thead>
+        <tbody id="vulnTableBody">
+          <tr><td colspan="5" class="placeholder-text">No data yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- Scan History -->
+    <div class="dash-card history-card full-width">
+      <div class="card-header">SCAN HISTORY</div>
+      <div id="historyList" class="history-list"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

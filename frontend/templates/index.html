@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}ScanStrike — Launch Scan{% endblock %}
+{% block content %}
+<div class="hero">
+  <div class="hero-text">
+    <h1 class="hero-title">VULNERABILITY<br><span class="accent">SCANNER</span></h1>
+    <p class="hero-sub">Automated VAPT · Port Analysis · CVE Detection · PDF Reports</p>
+  </div>
+  <div class="scan-card">
+    <div class="scan-card-header">
+      <span class="terminal-prompt">root@scanstrike:~$</span>
+    </div>
+    <div class="scan-form">
+      <label class="form-label">TARGET IP / HOSTNAME</label>
+      <input
+        type="text"
+        id="targetInput"
+        class="scan-input"
+        placeholder="192.168.1.1 or example.com"
+        autocomplete="off"
+      />
+      <label class="form-label">SCAN TYPE</label>
+      <select id="scanType" class="scan-select">
+        <option value="quick">Quick Scan (Top 100 ports)</option>
+        <option value="full">Full Scan (All ports)</option>
+        <option value="vuln">Vulnerability Scan</option>
+        <option value="stealth">Stealth Scan (SYN)</option>
+      </select>
+      <button id="launchBtn" class="launch-btn" onclick="launchScan()">
+        <span class="btn-icon">▶</span> LAUNCH SCAN
+      </button>
+    </div>
+    <div id="scanStatus" class="scan-status hidden">
+      <div class="loader-bar">
+        <div class="loader-fill" id="loaderFill"></div>
+      </div>
+      <p id="statusText" class="status-msg">Initializing scan...</p>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-num" id="totalScans">0</span>
+      <span class="stat-label">TOTAL SCANS</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num critical" id="criticalCount">0</span>
+      <span class="stat-label">CRITICAL</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num" id="hostsScanned">0</span>
+      <span class="stat-label">HOSTS</span>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}ScanStrike{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-name">SCAN<span class="accent">STRIKE</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/" class="nav-link">HOME</a></li>
+      <li><a href="/dashboard" class="nav-link">DASHBOARD</a></li>
+      <li><a href="/report" class="nav-link">REPORTS</a></li>
+    </ul>
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      <span class="status-text">SYSTEM ONLINE</span>
+    </div>
+  </nav>
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <p>ScanStrike v1.0 &nbsp;|&nbsp; SOC + VAPT Platform &nbsp;|&nbsp; Built by Nirvaan & Muskan</p>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
