@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}ScanStrike — Reports{% endblock %}
+{% block content %}
+<div class="reports-page">
+  <h2 class="dash-title">SCAN <span class="accent">REPORTS</span></h2>
+  <div class="reports-grid" id="reportsGrid">
+    <p class="placeholder-text">Loading reports...</p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  async function loadReports() {
+    try {
+      const res = await fetch('/api/history');
+      const data = await res.json();
+      const grid = document.getElementById('reportsGrid');
+      if (!data.scans || data.scans.length === 0) {
+        grid.innerHTML = '<p class="placeholder-text">No reports yet. Run a scan first.</p>';
+        return;
+      }
+      grid.innerHTML = data.scans.map(scan => `
+        <div class="report-card">
+          <div class="report-target">${scan.target}</div>
+          <div class="report-meta">${scan.scan_type} · ${scan.timestamp}</div>
+          <div class="report-stats">
+            <span class="badge critical">${scan.critical_count} CRITICAL</span>
+            <span class="badge high">${scan.high_count} HIGH</span>
+            <span class="badge medium">${scan.medium_count} MEDIUM</span>
+          </div>
+          <a href="/api/report/${scan.id}" class="download-btn" target="_blank">⬇ Download PDF</a>
+        </div>
+      `).join('');
+    } catch(e) {
+      document.getElementById('reportsGrid').innerHTML = '<p class="placeholder-text">Backend not connected yet.</p>';
+    }
+  }
+  loadReports();
+</script>
+{% endblock %}
