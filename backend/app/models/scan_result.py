@@ -1,7 +1,14 @@
 import uuid
 from datetime import datetime
+from pymongo import MongoClient
+from dotenv import load_dotenv
+import os
 
-scan_store = {}
+load_dotenv()
+
+client = MongoClient(os.getenv("MONGO_URI"))
+db     = client["scanstrike"]
+scans  = db["scans"]
 
 class ScanResult:
     def __init__(self, target: str, scan_type: str):
@@ -21,16 +28,35 @@ class ScanResult:
         self.highest_severity = "N/A"
 
     def to_dict(self):
-        return self.__dict__
+        data = self.__dict__.copy()
+        data.pop('_id', None)
+        return data
 
     def save(self):
-        scan_store[self.id] = self
+        scans.insert_one(self.__dict__.copy())
         return self
+
+    def update(self):
+        scans.update_one(
+            {"id": self.id},
+            {"$set": self.__dict__.copy()}
+        )
 
     @staticmethod
     def get(scan_id):
-        return scan_store.get(scan_id)
+        doc = scans.find_one({"id": scan_id}, {"_id": 0})
+        if not doc:
+            return None
+        obj = ScanResult.__new__(ScanResult)
+        obj.__dict__.update(doc)
+        return obj
 
     @staticmethod
     def all_scans():
-        return list(reversed(list(scan_store.values())))
+        docs = list(scans.find({}, {"_id": 0}).sort("timestamp", -1))
+        results = []
+        for doc in docs:
+            obj = ScanResult.__new__(ScanResult)
+            obj.__dict__.update(doc)
+            results.append(obj)
+        return results

@@ -24,6 +24,7 @@ def _execute_scan(scan_id: str, target: str, scan_type: str):
 
     result.status  = "running"
     result.message = "Scanning in progress..."
+    result.update()                          # ← add this
 
     try:
         nm   = nmap.PortScanner()
@@ -68,7 +69,9 @@ def _execute_scan(scan_id: str, target: str, scan_type: str):
             f"Found {len(result.open_ports)} open ports, "
             f"{len(result.vulnerabilities)} vulnerabilities"
         )
+        result.update()                      # ← add this
 
     except Exception as e:
         result.status  = "error"
         result.message = str(e)
+        result.update()                      # ← add this
